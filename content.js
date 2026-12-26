@@ -4,6 +4,9 @@
   const REPLY_BUTTON_SELECTOR = '[data-testid="reply"], button[aria-label$=". Reply"], [role="button"][aria-label$=". Reply"]';
   // Only the real Draft.js editable. Do NOT match _label / RichTextInputContainer.
   const COMPOSER_EDITABLE_SELECTOR = '[data-testid^="tweetTextarea"][contenteditable="true"]';
+  // X serves two page layouts: one marked with data-testid, a newer one with id suffixes and lang.
+  const POST_TEXT_SELECTOR = '[data-testid="tweetText"], [dir="auto"][lang]';
+  const AUTHOR_SELECTOR = '[data-testid="User-Name"], [id$="-author"]';
   const EDITOR_SELECTOR = 'textarea, [contenteditable="true"], [contenteditable="plaintext-only"]';
   const DIALOG_SELECTOR = '[role="dialog"], [aria-modal="true"]';
   const REPLY_LABEL = '[aria-label="Post your reply"], [placeholder="Post your reply"]';
@@ -72,10 +75,15 @@
 
   // Read only the post the user clicked. Nothing else on the page is collected.
   function readPost(tweetElement) {
-    const blocks = Array.from(tweetElement.querySelectorAll('[data-testid="tweetText"]'));
-    const text = (blocks.length ? blocks.map((el) => el.innerText).join('\n\nQuoted post:\n')
-      : tweetElement.innerText || '').trim().slice(0, MAX_POST_CHARS);
-    const author = (tweetElement.querySelector('[data-testid="User-Name"]')?.innerText || '')
+    const blocks = Array.from(tweetElement.querySelectorAll(POST_TEXT_SELECTOR))
+      .filter((el, i, all) => !all.some((other) => other !== el && other.contains(el)));
+    // A quoted post is an article nested inside the one that was clicked.
+    const isQuoted = (el) => el.closest('article') !== (tweetElement.closest('article') || tweetElement.querySelector('article'));
+    const join = (els) => els.map((el) => el.innerText.trim()).filter(Boolean).join('\n');
+    const quoted = join(blocks.filter(isQuoted));
+    const text = [join(blocks.filter((el) => !isQuoted(el))), quoted && `Quoted post:\n${quoted}`]
+      .filter(Boolean).join('\n\n').slice(0, MAX_POST_CHARS);
+    const author = (tweetElement.querySelector(AUTHOR_SELECTOR)?.innerText || '')
       .replace(/\s+/g, ' ').trim().slice(0, 120);
     const images = Array.from(tweetElement.querySelectorAll('img[src^="https://pbs.twimg.com/"]'))
       .map((img) => img.src)
@@ -482,7 +490,7 @@
 
     if (tweetElement.querySelector('a[href*="ads.x.com/"], [aria-label="Ad"], [aria-label="Promoted"]')) return true;
     const cell = tweetElement.closest('[data-testid="cellInnerDiv"]') || tweetElement;
-    const labels = cell.querySelectorAll('span, [data-testid="socialContext"]');
+    const labels = cell.querySelectorAll('span, a, [data-testid="socialContext"]');
     for (const el of labels) {
       const text = (el.textContent || '').trim().toLowerCase();
       if (text === 'ad' || text === 'promoted' || text === 'promoted by') {
@@ -494,7 +502,8 @@
   }
 
   function postId(tweet) {
-    const link = tweet.querySelector('a[href*="/status/"] time')?.closest('a') ||
+    const link = tweet.querySelector('a[id$="-time"][href*="/status/"]') ||
+      tweet.querySelector('a[href*="/status/"] time')?.closest('a') ||
       tweet.querySelector('a[href*="/status/"]');
     return link?.pathname.match(/^\/[^/]+\/status\/(\d+)/)?.[1];
   }

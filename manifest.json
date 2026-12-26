@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Nexora",
   "description": "Open-source reply and quote drafts for X, using your own Gemini API key. You review and post everything yourself.",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "permissions": ["storage", "sidePanel"],
   "host_permissions": [
     "https://generativelanguage.googleapis.com/*",

@@ -68,6 +68,4 @@ Built by **[Om Sharma](https://www.omsharma.tech/)**, a full-stack developer wor
 
 ## License
 
-[MIT](LICENSE). The lobster logo comes from [OpenClaw](https://github.com/openclaw/openclaw) under its own MIT license, included in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-Nexora is not affiliated with X, Google or OpenClaw.
+[MIT](LICENSE). Nexora is not affiliated with X or Google.

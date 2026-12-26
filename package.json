@@ -1,6 +1,6 @@
 {
   "name": "nexora",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "description": "Open-source Chrome extension that drafts X replies and quotes with your own Gemini API key",
   "author": "Om Sharma (https://www.omsharma.tech/)",
@@ -10,6 +10,6 @@
   "bugs": "https://github.com/coderomm/Nexora-App/issues",
   "scripts": {
     "test": "node --test tests/*.test.cjs",
-    "build": "rm -f nexora.zip && zip -r nexora.zip manifest.json background.js content.js popup.html popup.js styles icons LICENSE THIRD_PARTY_NOTICES.md -x '*.DS_Store'"
+    "build": "rm -f nexora.zip && zip -r nexora.zip manifest.json background.js content.js popup.html popup.js styles icons LICENSE -x '*.DS_Store'"
   }
 }

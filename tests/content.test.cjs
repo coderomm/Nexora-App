@@ -72,3 +72,35 @@ test('nothing in the content script can publish or automate', () => {
   assert.deepEqual(clicks, ['replyButton.click()']);
   assert.doesNotMatch(src, /tweetButton|retweetConfirm|submit/i);
 });
+
+test('reads the post, its author and a quoted post in both X layouts', () => {
+  for (const [textKey, authorKey] of [['tweetText', 'User-Name'], ['[lang]', '-author']]) {
+    const tweet = {}, quoted = {};
+    const block = (innerText, article) => ({ innerText, contains: () => false, closest: () => article });
+    tweet.closest = () => tweet;
+    tweet.querySelectorAll = s => s.startsWith('img')
+      ? [{ src: 'https://pbs.twimg.com/profile_images/1.jpg' }, { src: 'https://pbs.twimg.com/media/2.jpg' }]
+      : s.includes(textKey) ? [block('Main post', tweet), block('Inner post', quoted)] : [];
+    tweet.querySelector = s => (s.includes(authorKey) ? { innerText: 'Alex\n@alex' } : null);
+    const context = {
+      Document: class {}, document: { readyState: 'loading', addEventListener() {} },
+      window: { location: { href: 'test' }, addEventListener() {} }
+    };
+    vm.runInNewContext(src.replace('  function init() {', '  globalThis.readPost = readPost; function init() {'), context);
+    assert.deepEqual(JSON.parse(JSON.stringify(context.readPost(tweet))), {
+      text: 'Main post\n\nQuoted post:\nInner post', author: 'Alex @alex', images: ['https://pbs.twimg.com/media/2.jpg']
+    });
+  }
+});
+
+test('recognizes ads labelled with a link', () => {
+  const context = {
+    Document: class {}, document: { readyState: 'loading', addEventListener() {} },
+    window: { location: { href: 'test' }, addEventListener() {} }
+  };
+  vm.runInNewContext(src.replace('  function init() {', '  globalThis.isAd = isPromotedTweet; function init() {'), context);
+  const post = label => ({ closest: () => null, querySelector: () => null,
+    querySelectorAll: s => (s.split(', ').includes('a') ? [{ textContent: label }] : []) });
+  assert.equal(context.isAd(post('Ad')), true);
+  assert.equal(context.isAd(post('Dec 22')), false);
+});

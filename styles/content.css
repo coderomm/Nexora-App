@@ -1,0 +1,79 @@
+.nexora-engage-btn-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 2px;
+}
+
+:is(.nexora-engage-btn, .nexora-quote) {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #e07848;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 5px 7px;
+  white-space: nowrap;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.nexora-engage-btn-wrapper > button > svg {
+  width: 32px;
+  height: 19.2px;
+  pointer-events: none;
+}
+
+:is(.nexora-engage-btn, .nexora-quote):focus-visible {
+  outline: 2px solid #e07848;
+  outline-offset: 1px;
+}
+
+:is(.nexora-engage-btn, .nexora-quote):hover {
+  background: #e07848;
+  border-color: #e07848;
+  color: #fff;
+}
+
+:is(.nexora-engage-btn, .nexora-quote):active {
+  background: #e07848;
+  color: #fff;
+}
+
+:is(.nexora-engage-btn, .nexora-quote)[data-state='success'] {
+  border-color: #16a34a;
+  color: #16a34a;
+}
+
+:is(.nexora-engage-btn, .nexora-quote)[data-state='error'] {
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+:is(.nexora-engage-btn, .nexora-quote):disabled,
+:is(.nexora-engage-btn, .nexora-quote)[data-state='loading'] {
+  cursor: wait;
+  opacity: 0.85;
+  animation: nexora-engage-pulse 1s ease-in-out infinite;
+}
+
+@keyframes nexora-engage-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(224, 120, 72, 0.22);
+  }
+
+  70% {
+    box-shadow: 0 0 0 6px rgba(224, 120, 72, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(224, 120, 72, 0);
+  }
+}

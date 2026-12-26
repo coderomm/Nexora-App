@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora</title>
+  <link rel="stylesheet" href="styles/popup.css">
+</head>
+
+<body>
+  <div class="popup">
+
+    <header><img src="icons/icon32.png" alt=""><strong>Nexora</strong><span id="keyCount"></span></header>
+    <p>Created by <a href="https://www.omsharma.tech/" target="_blank" rel="noopener noreferrer">Om Sharma</a> ·
+      <a href="https://x.com/1omsharma" target="_blank" rel="noopener noreferrer">@1omsharma on X</a></p>
+    <p>Click the reply or quote icon under a post on X. Nexora writes a draft. You edit it and post it yourself.</p>
+    <section>
+      <div class="hero"><h1>Gemini</h1><a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer">Get API key ↗</a></div>
+      <div class="key">
+        <label for="apiKey">Add Gemini API key</label>
+        <div class="input"><input type="password" id="apiKey" autocomplete="off" placeholder="Paste key">
+        <button id="toggleKey" title="Show API key" aria-label="Show API key"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+        <button class="icon" id="addKeyBtn" title="Add Gemini API key" aria-label="Add Gemini API key"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+      <div class="key">
+        <label for="activeKeySelect">Active API key</label>
+        <select id="activeKeySelect"></select>
+        <button class="icon" id="removeKeyBtn" title="Remove active API key" aria-label="Remove active API key"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button>
+      </div>
+      <button id="testApiBtn">Test connection</button>
+      <div id="status" aria-live="polite"></div>
+      <h2>Drafts</h2>
+      <div class="card">
+        <label class="row">Writing tone <select id="mode">
+            <option value="normal">Normal</option>
+            <option value="banger">Banger</option>
+          </select></label>
+      </div>
+      <p>Your key stays in this browser. When you click a Nexora icon, that post's author, text and images are sent to Google Gemini.</p>
+    </section>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

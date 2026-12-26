@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Nexora",
+  "description": "Open-source reply and quote drafts for X, using your own Gemini API key. You review and post everything yourself.",
+  "version": "2.0.0",
+  "permissions": ["storage", "sidePanel"],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://pbs.twimg.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "minimum_chrome_version": "116",
+  "side_panel": { "default_path": "popup.html" },
+  "action": {
+    "default_title": "Open Nexora",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://twitter.com/*", "https://x.com/*"],
+      "js": ["content.js"],
+      "css": ["styles/content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

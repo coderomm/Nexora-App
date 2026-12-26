@@ -1,0 +1,48 @@
+name: Bug report
+description: Something in Nexora doesn't work
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never paste an API key or a private post here. For security problems, follow the [security policy](https://github.com/coderomm/Nexora-App/security/policy) instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: What is it about?
+      options:
+        - AI Reply
+        - AI Quote
+        - Side panel or API key
+        - Installing
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you clicked, what you expected and what you saw instead. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Nexora version
+      description: Shown on the Nexora card in chrome://extensions
+      placeholder: "2.0.0"
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 159 on macOS
+    validations:
+      required: true
+  - type: textarea
+    id: errors
+    attributes:
+      label: Error messages
+      description: On the X page, right-click, choose Inspect, then Console. Copy any lines that start with [Nexora].
+      render: text

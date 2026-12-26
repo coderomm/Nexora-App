@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/coderomm/Nexora-App/security/policy
+    about: Please report these privately, not in an issue
